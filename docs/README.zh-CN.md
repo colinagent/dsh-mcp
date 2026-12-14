@@ -77,7 +77,7 @@ dsh plugin --profile <name> add @colinagent/dsh-mcp
 `@deepseek-ai/dsh-mcp-client` 把工具与 prompt 注册在 `scopeOf(ctx)`——也就是它被挂载的那个 context 的 scope。这个插件对每个 Agent 用 `agent.ctx` 挂一份 client，于是：
 
 - 一个 Session 只看见自己目录的 server，哪怕同一时刻别的 Session 在别的目录；
-- `/cwd`（或 `working_directory` 工具）会卸载旧目录的 server、挂上新目录的；
+- `/cwd` 会卸载旧目录的 server、挂上新目录的；
 - Agent 释放时关闭传输，包括 `npx` 包装出来的子进程。
 
 挂在 preset 里做不到这件事：preset 的组合按 generation 只挂一次，被选用该 preset 的所有 Agent 共用。

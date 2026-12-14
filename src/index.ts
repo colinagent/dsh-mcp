@@ -121,7 +121,7 @@ export function apply(ctx: Context, config: Config = {}): void {
   ctx.on('agent/created', async ({ agent }) => { await roster.attach(agent) })
   ctx.on('agent/disposed', ({ agent }) => { void roster.release(agent) })
   ctx.on('session/event', (session, event) => {
-    if (event.type !== 'working-directory/change') return
+    if (event.type !== 'workspace-root/change') return
     const agent = ctx.agents.get(session.id)
     if (agent !== undefined) void roster.sync(agent)
   })
@@ -173,6 +173,8 @@ function toClientConfig(server: ResolvedServer): McpClient.Config {
     closeTimeoutMs: server.closeTimeoutMs,
     expandTemplates: true,
     failOnStartupError: false,
+    toolLoading: 'eager' as const,
+    catalogDescriptionMaxLength: 160,
     ...(server.startupTimeoutMs === undefined ? {} : { startupTimeoutMs: server.startupTimeoutMs }),
   }
   if (server.transport === 'stdio') {

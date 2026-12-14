@@ -77,7 +77,7 @@ The entry key is the tool namespace â€” tools appear as `mcp__<name>__<tool>` â€
 `@deepseek-ai/dsh-mcp-client` files its tool and prompt registrations under `scopeOf(ctx)`, the scope of the context it was mounted in. This plugin mounts one client instance per Agent through `agent.ctx`, so:
 
 - a Session sees only its own directory's servers, even while other Sessions run elsewhere;
-- `/cwd` (or the `working_directory` tool) unmounts the old directory's servers and mounts the new ones;
+- `/cwd` unmounts the old directory's servers and mounts the new ones;
 - the Agent's disposal closes its transports, including `npx` wrappers.
 
 A preset row cannot do this: a preset composition is mounted once per generation and shared by every Agent that selects it.
